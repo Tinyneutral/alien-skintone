@@ -1,5 +1,6 @@
+import { memo } from "react";
 import type { PaletteEntry } from "@/features/palettes/palette";
-import { Entry, NewEntry, TableHeader } from "./Entry.tsx";
+import { Entry, NewEntry } from "./Entry.tsx";
 import "./Table.css";
 
 type TableProps = {
@@ -74,4 +75,25 @@ function getTrills(
 	return trills;
 }
 
+type TableHeaderProps = {
+	isTransparent?: boolean;
+	ref?: React.Ref<HTMLDivElement>;
+};
+
+const TableHeader = memo(({ isTransparent, ref }: TableHeaderProps) => {
+	return (
+		<div
+			className={`table-header${isTransparent ? " transparent" : ""}`}
+			ref={ref}>
+			<div className="rank">
+				<p>Rank</p>
+			</div>
+			<div className="color">
+				<p>Color</p>
+			</div>
+		</div>
+	);
+});
+
+export { TableHeader };
 export default Table;

@@ -228,29 +228,9 @@ function NewEntry() {
 	}
 }
 
-type TableHeaderProps = {
-	isTransparent?: boolean;
-	ref?: React.Ref<HTMLDivElement>;
-};
-
-const TableHeader = memo(({ isTransparent, ref }: TableHeaderProps) => {
-	return (
-		<div
-			className={`entry header${isTransparent ? " transparent" : ""}`}
-			ref={ref}>
-			<div className="rank">
-				<p>Rank</p>
-			</div>
-			<div className="color">
-				<p>Color</p>
-			</div>
-		</div>
-	);
-});
-
 async function copyCssColorToClipboard(color: cssColor) {
 	await navigator.clipboard.writeText(new Color(color).display());
 }
 
-export { EntryWrapper as Entry, NewEntry, TableHeader };
+export { EntryWrapper as Entry, NewEntry };
 export default EntryWrapper;

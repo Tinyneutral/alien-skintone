@@ -1,5 +1,5 @@
 import { useState, useRef, useLayoutEffect, useMemo, useEffect } from "react";
-import { TableHeader } from "./Entry.tsx";
+import { TableHeader } from "./Table.tsx";
 import "./TableConfig.css";
 
 const GAP_REM = 0.8;

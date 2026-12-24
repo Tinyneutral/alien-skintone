@@ -1,32 +1,78 @@
-.palette .table {
-    align-self: stretch;
-    max-width: calc(16rem * var(--rows) + 0.8rem * (var(--rows) - 1) + 0.2rem * 2);
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    border: 0.2rem solid var(--white);
-    padding: 0.2rem 0 0.4rem;
-    background-color: var(--white);
-    overflow-x: hidden;
+.palette {
+	.table {
+		align-self: stretch;
+		max-width: calc(16rem * var(--rows) + 0.8rem * (var(--rows) - 1) + 0.2rem * 2);
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		border: 0.2rem solid var(--white);
+		padding: 0.2rem 0 0.4rem;
+		background-color: var(--white);
+		overflow-x: hidden;
+	}
+	.table .head,
+	.table .body {
+			width: 100%;
+			display: flex;
+			gap: 0.8rem;
+	}
+	.table .head {
+			border-bottom: max(0.08rem, 1px) solid var(--grey);
+	}
+	.table .body {
+        	border-bottom: max(0.06rem, 1px) solid var(--grey);
+	}
+	.table .body .row {
+				flex: 1 0 0;
+				height: fit-content;
+				display: flex;
+				flex-direction: column;
+				align-items: stretch;
+				gap: max(0.04rem, 1px);
+				background-color: var(--grey);
+	}
+
+	.table-header {
+		flex: 1 0 0;
+		min-width: calc(2.4rem + 1.25rem + 1.36rem * 4);
+		max-width: 16rem;
+		background-color: var(--white);
+		height: 1.2rem;
+		display: flex;
+		align-items: flex-end;
+	}
+	.table-header.transparent {
+		opacity: 0;
+		pointer-events: none;
+	}
+	.table-header .rank,
+	.table-header .color {
+			height: 100%;
+			display: flex;
+			align-items: center;
+	}
+	.table-header .rank {
+			background-color: var(--rank-bg);
+			border-left: var(--rank-border);
+			width: 2.4rem;
+			justify-content: flex-end;
+			text-align: right;
+			padding-right: 0.4rem;
+	}
+	.table-header .color {
+			flex: 1 0 0;
+			justify-content: flex-start;
+			text-align: left;
+			padding-left: 0.4rem;
+			border-left: 0.4px solid #C6C6C6;
+	}
+	.table-header p {
+			font-size: 0.6rem;
+			line-height: 1;
+			color: var(--bg-dull);
+	}
+	.table-header .meta {
+			width: calc(2rem + 3.7rem);
+	}
 }
-.palette .table .head,
-.palette .table .body {
-        width: 100%;
-        display: flex;
-        gap: 0.8rem;
-}
-.palette .table .head {
-        border-bottom: max(0.08rem, 1px) solid var(--grey);
-}
-.palette .table .body {
-        border-bottom: max(0.06rem, 1px) solid var(--grey);
-}
-.palette .table .body .row {
-            flex: 1 0 0;
-            height: fit-content;
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: max(0.04rem, 1px);
-            background-color: var(--grey);
-}
+
