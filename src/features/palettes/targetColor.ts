@@ -12,6 +12,7 @@ const pickTargetColor = createAction<cssColor>("targetColor/pickTargetColor");
 
 const reducer = createReducer(initialPalettesState, (builder) => {
 	builder.addCase(pickTargetColor, (state, action) => {
+		state.rawTarget = action.payload;
 		state.target = filter(action.payload, state.filter);
 		recalcClosenessesAndRanks(state);
 	});

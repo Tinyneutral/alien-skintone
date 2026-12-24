@@ -13,6 +13,7 @@ import {
 	type Space,
 	type Weight,
 	type Rank,
+	type Filter,
 } from "./lib/ranks";
 
 const changeFilterSpace = createAction<Space>("filter/changeFilterSpace");
@@ -24,10 +25,12 @@ const reducer = createReducer(initialPalettesState, (builder) => {
 	builder
 		.addCase(changeFilterSpace, (state, action) => {
 			state.filter.space = action.payload;
+			state.target = filter(state.rawTarget, state.filter);
 			recalcClosenessesAndRanks(state);
 		})
 		.addCase(changeFilterWeights, (state, action) => {
 			state.filter.weights = action.payload;
+			state.target = filter(state.rawTarget, state.filter);
 			recalcClosenessesAndRanks(state);
 		});
 });
@@ -63,3 +66,4 @@ function recalcClosenessesAndRanks(state: Palettes) {
 }
 
 export { changeFilterSpace, changeFilterWeights, filter, reducer };
+export type { Filter };
