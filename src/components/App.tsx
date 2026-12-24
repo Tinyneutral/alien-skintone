@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Id } from "@/features/palettes/lib/paletteIds";
+import type { Id } from "@/features/palettes/palette";
 
 import { ActivePaletteIdContext } from "./activePaletteIdContext.tsx";
 import Palettes from "@/components/palettes/Palettes.tsx";
