@@ -1,15 +1,15 @@
 .palette {
 	.grid {
-		.item,
-		.item.header,
-		.item.new,
-		.edit-item {
+		.entry,
+		.entry.header,
+		.entry.new,
+		.edit-entry {
 			grid-column-end: span 1;
 			grid-row: span 1;
 		}
 	}
 
-	.item .rank {
+	.entry .rank {
 		--rank-great-main: #8ACC5A;
 		--rank-great-dark: #667A00;
 		--rank-good-main: #F3CE62;
@@ -17,24 +17,24 @@
 		--rank-meh-main: var(--white);
 		--rank-none-main: var(--white);
 	}
-	.item .rank.great {
+	.entry .rank.great {
 		--rank-bg: var(--rank-great-main);
 		--rank-border: 0.2rem solid var(--rank-great-dark);
 	}
-	.item .rank.good {
+	.entry .rank.good {
 		--rank-bg: var(--rank-good-main);
 		--rank-border: 0.2rem solid var(--rank-good-dark);
 	}
-	.item .rank.meh {
+	.entry .rank.meh {
 		--rank-bg: var(--rank-meh-main);
 		--rank-border: none;
 	}
-	.item .rank.none {
+	.entry .rank.none {
 		--rank-bg: var(--rank-none-main);
 		--rank-border: none;
 	}
 	
-	.item {
+	.entry {
 		flex: 1 0 0;
 		min-width: calc(2.4rem + 1.25rem + 1.36rem * 4);
 		max-width: 16rem;
@@ -43,7 +43,7 @@
 		align-items: stretch;
 		background-color: var(--white);
 	}
-	.item .rank {
+	.entry .rank {
 		width: 2.4rem;
 		padding-right: 0.4rem;
 		display: flex;
@@ -52,27 +52,27 @@
 		background-color: var(--rank-bg);
 		border-left: var(--rank-border);
 	}
-	.item .rank p {
+	.entry .rank p {
 		text-align: right;
 		font-size: 0.8rem;
 		line-height: 1;
 		font-variant-numeric: lining-nums proportional-nums;
 		color: var(--bg);
 	}
-	.item .color {
+	.entry .color {
 			flex: 1 0 0;
 			border-left: var(--rank-border);
 	}
-	.item .filtered-color {
+	.entry .filtered-color {
 			width: 1.25rem;
 			display: flex;
 			align-items: stretch;
 			justify-content: center;
 	}
-	.item .filtered-color .target-color-overlay {
+	.entry .filtered-color .target-color-overlay {
 				width: calc(100% / 3);
 	}
-	.item button {
+	.entry button {
 				display: flex;
 				justify-content: center;
 				align-items: center;
@@ -81,61 +81,61 @@
 				height: 1.36rem;
 				color: var(--bg);
 	}
-	.item button.edit {
+	.entry button.edit {
 				background-color: var(--edit);
 	}
-	.item button.copy {
+	.entry button.copy {
 				background-color: var(--copy);
 	}
-	.item button.delete {
+	.entry button.delete {
 				background-color: var(--delete);
 	}
-	.item button .icon {
+	.entry button .icon {
 					font-size: 0.8rem;
 	}
 	
-	.item.header {
+	.entry.header {
 		height: 1.2rem;
 		display: flex;
 		align-items: flex-end;
 	}
-	.item.header.transparent {
+	.entry.header.transparent {
 		opacity: 0;
 		pointer-events: none;
 	}
-	.item.header .rank,
-	.item.header .color {
+	.entry.header .rank,
+	.entry.header .color {
 		height: 100%;
 		display: flex;
 		align-items: center;
 	}
-	.item.header .rank {
+	.entry.header .rank {
 		width: 2.4rem;
 		justify-content: flex-end;
 		text-align: right;
 		padding-right: 0.4rem;
 	}
-	.item.header .color {
+	.entry.header .color {
 		flex: 1 0 0;
 		justify-content: flex-start;
 		text-align: left;
 		padding-left: 0.4rem;
 		border-left: 0.4px solid #C6C6C6;
 	}
-	.item.header p {
+	.entry.header p {
 		font-size: 0.6rem;
 		line-height: 1;
 		color: var(--bg-dull);
 	}
-	.item.header .meta {
+	.entry.header .meta {
 			width: calc(2rem + 3.7rem);
 	}
 	
-	.item.new {
+	.entry.new {
 		align-items: center;
 		padding-left: 2.4rem;
 	}
-	.item.new button {
+	.entry.new button {
 			width: fit-content;
 			padding: 0 0.3rem 0 0.1rem;
 			background-color: var(--add);
@@ -144,16 +144,16 @@
 			align-items: center;
 			gap: 0.1rem;
 	}
-	.item.new button p,
-	.item.new button .icon {
+	.entry.new button p,
+	.entry.new button .icon {
 				font-size: 0.8rem;
 	}
 	
-	div:has(.edit-item) {
+	div:has(.edit-entry) {
 		container-type: inline-size;
-		container-name: edit-palette-item-container;
+		container-name: edit-palette-entry-container;
 	}
-	.edit-item {
+	.edit-entry {
 		background-color: white;
 		color: var(--bg);
 		align-self: stretch;
@@ -167,7 +167,7 @@
 		grid-template-rows: minmax(0,1fr) fit-content(100%);
 		grid-template-columns: 1.25rem 6.25rem minmax(0,1fr);
 	
-		@container edit-palette-item-container (inline-size <= 15.25rem) {
+		@container edit-palette-entry-container (inline-size <= 15.25rem) {
 			height: 4.8rem;
 			grid-template-areas:
 				"space   space  space space"
@@ -180,46 +180,46 @@
 				minmax(0,1fr);
 		}
 	}
-	.edit-item .preview {
+	.edit-entry .preview {
 			grid-area: preview;
 	}
-	.edit-item .coords {
+	.edit-entry .coords {
 			grid-area: coords;
 	}
-	.edit-item .space {
+	.edit-entry .space {
 			grid-area: space;
 	}
-	.edit-item .actions-and-warning {
+	.edit-entry .actions-and-warning {
 			grid-area: other;
 	}
 	
-	.edit-item .preview {
+	.edit-entry .preview {
 			display: flex;
 			flex-direction: column;
 			align-items: stretch;
 	}
-	.edit-item .preview .now,
-	.edit-item .preview .prev {
+	.edit-entry .preview .now,
+	.edit-entry .preview .prev {
 				height: 50%;
 	}
-	.edit-item .coords {
+	.edit-entry .coords {
 			height: 3.2rem;
 			display: flex;
 			flex-direction: column;
 	}
-	.edit-item .coords .coord {
+	.edit-entry .coords .coord {
 				flex: 1 0 0;		
 				display: flex;
 				flex-direction: row;
 	}
-	.edit-item .coords .coord .label,
-	.edit-item .coords .coord input {
+	.edit-entry .coords .coord .label,
+	.edit-entry .coords .coord input {
 					display: flex;
 					align-items: center;
 					font-size: 0.8rem;
 					line-height: 1rem;
 	}
-	.edit-item .coords .coord .label {
+	.edit-entry .coords .coord .label {
 					width: 1.6rem;
 					justify-content: end;
 					text-align: right;
@@ -227,7 +227,7 @@
 					background-color: var(--secondary-brighter);
 					color: var(--primary);
 	}
-	.edit-item .coords .coord input {
+	.edit-entry .coords .coord input {
 					flex: 1 0 0;
 					justify-content: start;
 					text-align: left;
@@ -235,46 +235,46 @@
 					background-color: var(--primary);
 					color: var(--bg);
 	}
-	.edit-item select.space {
+	.edit-entry select.space {
 			height: 1.2rem;
 			margin-left: 0.4rem;
 			background-color: var(--primary);
 			color: var(--bg);
-			@container edit-palette-item-container (inline-size <= 15.25rem) {
+			@container edit-palette-entry-container (inline-size <= 15.25rem) {
 				margin: 0;
 			}
 	}
-	.edit-item .actions-and-warning {
+	.edit-entry .actions-and-warning {
 			display: flex;
 			flex-direction: row;
 			margin-left: 0.4rem;
-			@container edit-palette-item-container (inline-size <= 15.25rem) {
+			@container edit-palette-entry-container (inline-size <= 15.25rem) {
 				flex-direction: column;
 				justify-content: end;
 				margin-left: min(0.4rem, calc(100% - 3.2rem));
 			}
 	}
-	.edit-item .actions-and-warning button {
+	.edit-entry .actions-and-warning button {
 				width: 3.2rem;
 				height: calc(4rem / 3);
 				justify-content: center;
 				align-items: center;
 	}
-	.edit-item .actions-and-warning button.submit {
+	.edit-entry .actions-and-warning button.submit {
 				background-color: var(--accent);
 				color: var(--primary);
 	}
-	.edit-item .actions-and-warning button.cancel {
+	.edit-entry .actions-and-warning button.cancel {
 				background-color: #F4F4F3;
 				color: var(--bg);
 	}
-	.edit-item .actions-and-warning .out-of-gamut {
+	.edit-entry .actions-and-warning .out-of-gamut {
 				display: flex;
 				align-items: center;
 				align-self: stretch;
 				padding-left: 0.4rem;
 	}
-	.edit-item .actions-and-warning .out-of-gamut img {
+	.edit-entry .actions-and-warning .out-of-gamut img {
 					width: 1rem;
 					height: 1rem;
 	}

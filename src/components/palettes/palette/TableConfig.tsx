@@ -1,5 +1,5 @@
 import { useState, useRef, useLayoutEffect, useMemo, useEffect } from "react";
-import { ItemHeader } from "./Item.tsx";
+import { TableHeader } from "./Entry.tsx";
 import "./TableConfig.css";
 
 const GAP_REM = 0.8;
@@ -116,7 +116,7 @@ function TableConfig({ rowState, groupColsState }: TableConfigProps) {
 				/>{" "}
 				each
 			</label>
-			<ItemHeader ref={cellRef} isTransparent />
+			<TableHeader ref={cellRef} isTransparent />
 			<div ref={remRef} style={{ width: "1rem" }} />
 		</div>
 	);
