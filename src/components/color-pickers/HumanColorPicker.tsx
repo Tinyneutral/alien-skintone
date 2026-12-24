@@ -18,7 +18,7 @@ function HumanColorPicker({ colors10 }: { colors10: cssColor[] }) {
 			<div className="grid">
 				{colors10.map((color, index) => (
 					<div
-						className={`item${selectedColorId === index ? " selected" : ""}`}
+						className={`item link-button ${selectedColorId === index ? " selected" : ""}`}
 						key={index}
 						onClick={() => setSelectedColorId(index)}>
 						<span>{index + 1}</span>

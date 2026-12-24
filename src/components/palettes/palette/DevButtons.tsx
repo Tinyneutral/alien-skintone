@@ -31,7 +31,7 @@ function DevButtons() {
 			<p>DEMO ONLY</p>
 			<p>
 				<label>
-					<button onClick={handleInit}>Init Palette</button> palette made by
+					<button className="link-button" onClick={handleInit}>Init Palette</button> palette made by
 					_izz_ ({" "}
 					<a
 						href="https://pin.it/69lsNiOWB"
@@ -44,7 +44,7 @@ function DevButtons() {
 			</p>
 			<p>
 				<label>
-					<button
+					<button className="link-button"
 						type="button"
 						onClick={() => importImageInputRef.current?.click()}>
 						Import Palette from Image

@@ -52,18 +52,17 @@ const Entry = memo(({ id, color, rank, setIsEditing }: EntryProps) => {
 			<div className="filtered-color" style={bg(filteredColor)}>
 				<div className="target-color-overlay" style={bg(filteredTarget)}></div>
 			</div>
-			<div className="color" style={bg(color)}></div>
-			<button className="edit" onClick={() => setIsEditing(true)}>
-				<span className="icon">edit</span>
-			</button>
-			<button className="copy" onClick={() => copyCssColorToClipboard(color)}>
-				<span className="icon">copy</span>
-			</button>
-			<button
-				className="delete"
-				onClick={() => dispatch(deleteColor({ paletteId, id }))}>
-				<span className="icon">delete</span>
-			</button>
+			<div className="color" style={bg(color)}>
+				<button onClick={() => copyCssColorToClipboard(color)}>
+					<span className="icon copy">content_copy</span>
+				</button>
+				<button onClick={() => setIsEditing(true)}>
+					<span className="icon palette">palette</span>
+				</button>
+				<button onClick={() => dispatch(deleteColor({ paletteId, id }))}>
+					<span className="icon delete">delete</span>
+				</button>
+			</div>
 		</div>
 	);
 });
@@ -130,7 +129,7 @@ function EditEntry({ initialColor, submitColor, cancel }: EditEntryProps) {
 					<button className="submit" onClick={handleSubmit}>
 						Submit
 					</button>
-					<button className="cancel" onClick={cancel}>
+					<button className="link-button cancel" onClick={cancel}>
 						Cancel
 					</button>
 					{!color.inGamut() && (
@@ -220,8 +219,9 @@ function NewEntry() {
 	} else {
 		return (
 			<div className="entry new">
-				<button onClick={() => setIsEditing(true)}>
-					<span className="icon">add</span> Add Color
+				<button className="link-button" onClick={() => setIsEditing(true)}>
+					<span className="icon">add</span>
+					<span className="label">Add Color</span>
 				</button>
 			</div>
 		);
