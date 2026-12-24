@@ -153,7 +153,7 @@ const selectPaletteEntries = createSelector(
 		)
 );
 
-export type { PaletteEntry, PaletteEntries };
+export type { Id, EntryId, PaletteEntry, PaletteEntries };
 export {
 	addColor,
 	addColors,

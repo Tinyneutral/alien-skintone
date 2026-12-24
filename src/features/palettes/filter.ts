@@ -8,6 +8,7 @@ import {
 import { type Id, type EntryId } from "./lib/paletteIds";
 import {
 	closeness,
+	filter,
 	type Closeness,
 	type Space,
 	type Weight,
@@ -61,4 +62,4 @@ function recalcClosenessesAndRanks(state: Palettes) {
 	);
 }
 
-export { changeFilterSpace, changeFilterWeights, reducer };
+export { changeFilterSpace, changeFilterWeights, filter, reducer };

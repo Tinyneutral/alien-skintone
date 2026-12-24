@@ -47,4 +47,4 @@ function recalcClosenessesAndRanks(state: Palettes) {
 	);
 }
 
-export { pickTargetColor, reducer };
+export { pickTargetColor, filter, reducer };
