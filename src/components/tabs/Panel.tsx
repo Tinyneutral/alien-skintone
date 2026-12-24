@@ -1,5 +1,5 @@
 import { type ReactNode, useContext, Activity } from "react";
-import { TabsContext } from "./TabsContext";
+import { ActiveIdContext } from "./ActiveIdContext";
 
 type PanelProps = {
 	id: number;
@@ -7,7 +7,7 @@ type PanelProps = {
 };
 
 function Panel({ id, children }: PanelProps) {
-	const { activeId } = useContext(TabsContext);
+	const { activeId } = useContext(ActiveIdContext);
 	return (
 		<Activity mode={activeId === id ? "visible" : "hidden"}>
 			{children}

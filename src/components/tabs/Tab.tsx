@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { TabsContext } from "./TabsContext";
+import { ActiveIdContext } from "./ActiveIdContext";
 
 interface TabProps {
 	id: number;
@@ -9,7 +9,7 @@ interface TabProps {
 }
 
 function Tab({ id, label, onClose, children }: TabProps) {
-	const { activeId, setActiveId } = useContext(TabsContext);
+	const { activeId, setActiveId } = useContext(ActiveIdContext);
 	return (
 		<div
 			className={id === activeId ? "tab active" : "tab"}

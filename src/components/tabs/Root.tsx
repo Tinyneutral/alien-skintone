@@ -1,5 +1,5 @@
 import { type ReactNode, useState } from "react";
-import { TabsContext } from "./TabsContext";
+import { ActiveIdContext } from "./ActiveIdContext";
 
 type RootProps = {
 	activeIdOverride?: {
@@ -13,9 +13,10 @@ function Root({ children, activeIdOverride = undefined }: RootProps) {
 	const [activeId, setActiveId] = useState(0);
 
 	return (
-		<TabsContext.Provider value={activeIdOverride ?? { activeId, setActiveId }}>
+		<ActiveIdContext.Provider
+			value={activeIdOverride ?? { activeId, setActiveId }}>
 			{children}
-		</TabsContext.Provider>
+		</ActiveIdContext.Provider>
 	);
 }
 

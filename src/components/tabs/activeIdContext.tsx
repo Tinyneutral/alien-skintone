@@ -1,6 +1,6 @@
 import { createContext } from "react";
 
-const TabsContext = createContext<{
+const ActiveIdContext = createContext<{
 	activeId: number;
 	setActiveId: (id: number) => void;
 }>({
@@ -8,4 +8,4 @@ const TabsContext = createContext<{
 	setActiveId: () => {},
 });
 
-export { TabsContext };
+export { ActiveIdContext };
