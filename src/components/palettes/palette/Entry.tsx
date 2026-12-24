@@ -12,7 +12,7 @@ import {
 	changeColor,
 	deleteColor,
 } from "@/features/palettes/palette";
-import { PaletteContext } from "./PaletteContext";
+import { IdContext } from "./IdContext";
 import "./Entry.css";
 
 type EntryProps = {
@@ -23,7 +23,7 @@ type EntryProps = {
 };
 
 const Entry = memo(({ id, color, rank, setIsEditing }: EntryProps) => {
-	const paletteId = useContext(PaletteContext);
+	const paletteId = useContext(IdContext);
 	const dispatch = useAppDispatch();
 
 	const f = useAppSelector((state) => state.palettes.filter);
@@ -177,7 +177,7 @@ type EntryWrapperProps = {
 };
 
 const EntryWrapper = memo(({ id, color, rank }: EntryWrapperProps) => {
-	const paletteId = useContext(PaletteContext);
+	const paletteId = useContext(IdContext);
 	const dispatch = useAppDispatch();
 	const [isEditing, setIsEditing] = useState(false);
 
@@ -200,7 +200,7 @@ const EntryWrapper = memo(({ id, color, rank }: EntryWrapperProps) => {
 });
 
 function NewEntry() {
-	const paletteId = useContext(PaletteContext);
+	const paletteId = useContext(IdContext);
 	const dispatch = useAppDispatch();
 	const [isEditing, setIsEditing] = useState(false);
 	const [savedInitialColor, saveInitialColor] = useState("#000000");
