@@ -103,19 +103,28 @@
 	.entry.new {
 		align-items: center;
 		padding-left: 2.4rem;
+		flex: 1 0 1.36rem;
+		height: 1.36rem;
+		min-height: 1.36rem;
 	}
 	.entry.new button {
 			width: fit-content;
+			height: 1.36rem;
+			flex-direction: row;
 			padding: 0 0.3rem 0 0.1rem;
-			background-color: var(--add);
-			color: var(--bg);
-			display: flex;
 			align-items: center;
 			gap: 0.1rem;
+			text-decoration: none;
 	}
 	.entry.new button p,
 	.entry.new button .icon {
 				font-size: 0.8rem;
+	}
+	.entry.new button .icon {
+				text-decoration: none;
+	}
+	.entry.new button .label {
+				text-decoration: underline;
 	}
 	
 	div:has(.edit-entry) {

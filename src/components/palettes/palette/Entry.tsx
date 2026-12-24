@@ -53,11 +53,11 @@ const Entry = memo(({ id, color, rank, setIsEditing }: EntryProps) => {
 				<div className="target-color-overlay" style={bg(filteredTarget)}></div>
 			</div>
 			<div className="color" style={bg(color)}>
-				<button onClick={() => setIsEditing(true)}>
-					<span className="icon palette">palette</span>
-				</button>
 				<button onClick={() => copyCssColorToClipboard(color)}>
 					<span className="icon copy">content_copy</span>
+				</button>
+				<button onClick={() => setIsEditing(true)}>
+					<span className="icon palette">palette</span>
 				</button>
 				<button onClick={() => dispatch(deleteColor({ paletteId, id }))}>
 					<span className="icon delete">delete</span>
@@ -219,8 +219,9 @@ function NewEntry() {
 	} else {
 		return (
 			<div className="entry new">
-				<button onClick={() => setIsEditing(true)}>
-					<span className="icon">add</span> Add Color
+				<button className="link-button" onClick={() => setIsEditing(true)}>
+					<span className="icon">add</span>
+					<span className="label">Add Color</span>
 				</button>
 			</div>
 		);
