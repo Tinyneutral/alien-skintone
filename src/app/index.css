@@ -156,6 +156,16 @@ button {
 button {
 	cursor: pointer;
 }
+.link-button {
+	display: flex;
+	justify-content: center;
+	background-color: var(--white);
+	color: var(--accent);
+	text-decoration: underline;
+}
+.link-button:hover {
+	background-color: color-mix(in srgb, var(--secondary) 10%, var(--white));
+}
 
 .icon {
 	font-family: 'Material Icons';
