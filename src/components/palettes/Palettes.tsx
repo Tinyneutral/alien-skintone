@@ -72,7 +72,7 @@ function Palettes() {
 									rowState={{ rows, setRowAmount }}
 									groupColsState={{ groupCols, setGroupColAmount }}
 								/>
-								<Palette.ItemTable
+								<Palette.Table
 									entries={paletteEntries[id]}
 									rows={rows}
 									groupCols={groupCols}

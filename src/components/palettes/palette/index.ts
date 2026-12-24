@@ -1,11 +1,11 @@
 import Root from "./Root";
 import TableConfig from "./TableConfig";
-import ItemTable from "./ItemTable";
+import Table from "./Table";
 
 const Palette = {
 	Root,
 	TableConfig,
-	ItemTable,
+	Table,
 };
 
 export default Palette;
