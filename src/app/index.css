@@ -24,7 +24,7 @@
 	font-family: "Material Icons";
 	font-weight: 400;
 	font-style: normal;
-	src: url("/src/assets/fonts/MaterialIconsOutlined-Regular.otf") format("opentype");
+	src: url("/src/assets/fonts/MaterialIcons-Regular.ttf") format("truetype");
 
 }
 
@@ -39,6 +39,7 @@
 	--brown-800: #3D2412;
 	--brown-900: #1D0D08;
 	--deep-green: #1C6C00;
+	--less-deep-green: #3B8929;
 
 	--white: #FFFFFF;
 	--blue: #76B9E8;
@@ -57,6 +58,7 @@
 	--secondary: var(--brown-700);
 	--secondary-dull: var(--brown-800);
 	--accent: var(--deep-green);
+	--accent-dull: var(--less-deep-green);
 
 	--add: var(--blue);
 	--delete: var(--red);
