@@ -15,7 +15,6 @@ function ColorPickers() {
 		.filter((color) => color.rank <= 10)
 		.sort((a, b) => a.rank - b.rank)
 		.map((color) => color.color);
-	console.log(top10Colors);
 
 	return (
 		<section className="color-pickers">
