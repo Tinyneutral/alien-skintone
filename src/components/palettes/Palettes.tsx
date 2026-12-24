@@ -1,6 +1,6 @@
 import { useState, useContext } from "react";
 import { useAppSelector, useAppDispatch } from "@/app/hooks";
-import { ActivePaletteIdContext } from "@/components/activePaletteIdContext.tsx";
+import { ActivePaletteIdContext } from "@/components/ActivePaletteIdContext";
 import { addPalette, deletePalette } from "@/features/palettes/palettes";
 import {
 	deleteAllColors,

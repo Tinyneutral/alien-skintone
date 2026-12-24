@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { Id } from "@/features/palettes/palette";
 
-import { ActivePaletteIdContext } from "./activePaletteIdContext.tsx";
+import { ActivePaletteIdContext } from "./ActivePaletteIdContext.tsx";
 import Palettes from "@/components/palettes/Palettes.tsx";
 import ColorPickers from "@/components/color-pickers/ColorPickers.tsx";
 import "./App.css";

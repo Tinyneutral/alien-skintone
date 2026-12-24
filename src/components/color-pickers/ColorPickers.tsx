@@ -1,7 +1,7 @@
 import { useContext } from "react";
 import { useAppSelector } from "@/app/hooks";
 import { selectPaletteEntries } from "@/features/palettes/palette";
-import { ActivePaletteIdContext } from "@/components/activePaletteIdContext.tsx";
+import { ActivePaletteIdContext } from "@/components/ActivePaletteIdContext.tsx";
 
 import AlienColorPicker from "./AlienColorPicker.tsx";
 import HumanColorPicker from "./HumanColorPicker.tsx";
