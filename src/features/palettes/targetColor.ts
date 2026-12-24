@@ -17,6 +17,8 @@ const reducer = createReducer(initialPalettesState, (builder) => {
 	});
 });
 
+// TODO: link with ../targetColor, using the same action pickTargetColor
+
 function recalcClosenessesAndRanks(state: Palettes) {
 	state.closenesses = Object.fromEntries(
 		Object.entries(state.colors).reduce(
