@@ -1,6 +1,6 @@
 import type { Id } from "@/features/palettes/lib/paletteIds";
 
-import { PaletteContext } from "./PaletteContext";
+import { IdContext } from "./IdContext";
 import DevButtons from "./DevButtons";
 import "./Root.css";
 
@@ -11,12 +11,12 @@ type PaletteProps = {
 
 function Root({ id, children }: PaletteProps) {
 	return (
-		<PaletteContext.Provider value={id}>
+		<IdContext.Provider value={id}>
 			<div className="palette">
 				{children}
 				<DevButtons />
 			</div>
-		</PaletteContext.Provider>
+		</IdContext.Provider>
 	);
 }
 

@@ -1,12 +1,12 @@
 import { useContext, useRef } from "react";
 import { useAppDispatch } from "@/app/hooks";
 import { addColors } from "@/features/palettes/palette";
-import { PaletteContext } from "./PaletteContext";
+import { IdContext } from "./IdContext";
 import { extractPalette } from "./extractFromPhoto";
 import "./DevButtons.css";
 
 function DevButtons() {
-	const id = useContext(PaletteContext);
+	const id = useContext(IdContext);
 	const dispatch = useAppDispatch();
 	const dispatchAddColors = (colors: cssColor[]) =>
 		dispatch(addColors({ paletteId: id, colors }));

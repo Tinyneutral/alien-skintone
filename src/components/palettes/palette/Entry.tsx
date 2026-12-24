@@ -12,18 +12,18 @@ import {
 	changeColor,
 	deleteColor,
 } from "@/features/palettes/palette";
-import { PaletteContext } from "./PaletteContext";
-import "./Item.css";
+import { IdContext } from "./IdContext";
+import "./Entry.css";
 
-type ItemProps = {
+type EntryProps = {
 	id: EntryId;
 	color: cssColor;
 	rank: number | "-";
 	setIsEditing: (isEditing: boolean) => void;
 };
 
-const Item = memo(({ id, color, rank, setIsEditing }: ItemProps) => {
-	const paletteId = useContext(PaletteContext);
+const Entry = memo(({ id, color, rank, setIsEditing }: EntryProps) => {
+	const paletteId = useContext(IdContext);
 	const dispatch = useAppDispatch();
 
 	const f = useAppSelector((state) => state.palettes.filter);
@@ -45,7 +45,7 @@ const Item = memo(({ id, color, rank, setIsEditing }: ItemProps) => {
 		return { backgroundColor: color };
 	};
 	return (
-		<div className="item">
+		<div className="entry">
 			<div className={`rank ${rankClass}`}>
 				<p>{rank}</p>
 			</div>
@@ -68,13 +68,13 @@ const Item = memo(({ id, color, rank, setIsEditing }: ItemProps) => {
 	);
 });
 
-type EditItemProps = {
+type EditEntryProps = {
 	initialColor: cssColor;
 	submitColor: (color: cssColor) => void;
 	cancel: () => void;
 };
 
-function EditItem({ initialColor, submitColor, cancel }: EditItemProps) {
+function EditEntry({ initialColor, submitColor, cancel }: EditEntryProps) {
 	const defaultSpace = useAppSelector((state) => state.defaultEditSpace);
 	const dispatch = useAppDispatch();
 	const [color, setColor] = useState(new Color(initialColor).to(defaultSpace));
@@ -104,8 +104,8 @@ function EditItem({ initialColor, submitColor, cancel }: EditItemProps) {
 		return { backgroundColor: color };
 	};
 	return (
-		<div className="edit-item-container">
-			<div className="edit-item">
+		<div className="edit-entry-container">
+			<div className="edit-entry">
 				<div className="preview">
 					<div className="now" style={bg(color.display())}></div>
 					<div className="prev" style={bg(initialColor)}></div>
@@ -170,20 +170,20 @@ function no0atEnd(value: string | undefined) {
 	return parseFloat(value);
 }
 
-type ItemWrapperProps = {
+type EntryWrapperProps = {
 	id: EntryId;
 	color: cssColor;
 	rank: number | "-";
 };
 
-const ItemWrapper = memo(({ id, color, rank }: ItemWrapperProps) => {
-	const paletteId = useContext(PaletteContext);
+const EntryWrapper = memo(({ id, color, rank }: EntryWrapperProps) => {
+	const paletteId = useContext(IdContext);
 	const dispatch = useAppDispatch();
 	const [isEditing, setIsEditing] = useState(false);
 
 	if (isEditing) {
 		return (
-			<EditItem
+			<EditEntry
 				initialColor={color}
 				submitColor={(color: cssColor) => {
 					setIsEditing(false);
@@ -194,20 +194,20 @@ const ItemWrapper = memo(({ id, color, rank }: ItemWrapperProps) => {
 		);
 	} else {
 		return (
-			<Item id={id} color={color} rank={rank} setIsEditing={setIsEditing} />
+			<Entry id={id} color={color} rank={rank} setIsEditing={setIsEditing} />
 		);
 	}
 });
 
-function NewItem() {
-	const paletteId = useContext(PaletteContext);
+function NewEntry() {
+	const paletteId = useContext(IdContext);
 	const dispatch = useAppDispatch();
 	const [isEditing, setIsEditing] = useState(false);
 	const [savedInitialColor, saveInitialColor] = useState("#000000");
 
 	if (isEditing) {
 		return (
-			<EditItem
+			<EditEntry
 				initialColor={savedInitialColor}
 				submitColor={(color: cssColor) => {
 					setIsEditing(false);
@@ -219,7 +219,7 @@ function NewItem() {
 		);
 	} else {
 		return (
-			<div className="item new">
+			<div className="entry new">
 				<button onClick={() => setIsEditing(true)}>
 					<span className="icon">add</span> Add Color
 				</button>
@@ -228,29 +228,9 @@ function NewItem() {
 	}
 }
 
-type ItemHeaderProps = {
-	isTransparent?: boolean;
-	ref?: React.Ref<HTMLDivElement>;
-};
-
-const ItemHeader = memo(({ isTransparent, ref }: ItemHeaderProps) => {
-	return (
-		<div
-			className={`item header${isTransparent ? " transparent" : ""}`}
-			ref={ref}>
-			<div className="rank">
-				<p>Rank</p>
-			</div>
-			<div className="color">
-				<p>Color</p>
-			</div>
-		</div>
-	);
-});
-
 async function copyCssColorToClipboard(color: cssColor) {
 	await navigator.clipboard.writeText(new Color(color).display());
 }
 
-export { ItemWrapper as Item, NewItem, ItemHeader };
-export default ItemWrapper;
+export { EntryWrapper as Entry, NewEntry };
+export default EntryWrapper;
