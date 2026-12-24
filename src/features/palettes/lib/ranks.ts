@@ -14,6 +14,7 @@ type Filter = {
 type Ranks = {
 	ranks: { [key: EntryId]: Rank };
 	closenesses: { [key: EntryId]: Closeness };
+	rawTarget: cssColor;
 	target: cssColor;
 	filter: Filter;
 };
@@ -21,6 +22,7 @@ type Ranks = {
 const initialRanks: Ranks = {
 	ranks: {},
 	closenesses: {},
+	rawTarget: "#2caf5a",
 	target: "#949494",
 	filter: {
 		space: Color.spaces.oklab,
@@ -85,5 +87,5 @@ function rank(closenesses: { [key: EntryId]: Closeness }): {
 	);
 }
 
-export type { Closeness, Rank, Ranks, Space, Weight };
+export type { Closeness, Rank, Ranks, Space, Weight, Filter };
 export { initialRanks, closeness, filter, rank };

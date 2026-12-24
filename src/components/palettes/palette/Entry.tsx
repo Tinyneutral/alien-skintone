@@ -1,8 +1,8 @@
 import Color from "colorjs.io";
 import { useState, useEffect, useContext, useRef, useMemo, memo } from "react";
 
-import type { EntryId } from "@/features/palettes/lib/paletteIds";
-import { filter } from "@/features/palettes/lib/ranks";
+import type { EntryId } from "@/features/palettes/palette";
+import { filter } from "@/features/palettes/filter";
 
 import outOfGamutUrl from "@/assets/svg/out-of-gamut.svg";
 import { useAppDispatch, useAppSelector } from "@/app/hooks";
