@@ -242,10 +242,6 @@
 				background-color: var(--accent);
 				color: var(--primary);
 	}
-	.edit-entry .actions-and-warning button.cancel {
-				background-color: #F4F4F3;
-				color: var(--bg);
-	}
 	.edit-entry .actions-and-warning .out-of-gamut {
 				display: flex;
 				align-items: center;

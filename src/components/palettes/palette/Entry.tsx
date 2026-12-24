@@ -129,7 +129,7 @@ function EditEntry({ initialColor, submitColor, cancel }: EditEntryProps) {
 					<button className="submit" onClick={handleSubmit}>
 						Submit
 					</button>
-					<button className="cancel" onClick={cancel}>
+					<button className="link-button cancel" onClick={cancel}>
 						Cancel
 					</button>
 					{!color.inGamut() && (
