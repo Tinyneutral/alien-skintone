@@ -36,7 +36,7 @@
 	
 	.entry {
 		flex: 1 0 0;
-		min-width: calc(2.4rem + 1.25rem + 1.36rem * 4);
+		min-width: calc(2.4rem + 1rem * 3 + 0.2rem + 1.25rem);
 		max-width: 16rem;
 		height: 1.36rem;
 		display: flex;
