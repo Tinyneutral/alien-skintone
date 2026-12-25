@@ -1,0 +1,64 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g clip-path="url(#clip0_675_6669)">
+<circle cx="10" cy="10" r="10" fill="#667A00"/>
+<use xlink:href="#stroke0_675_6669" fill="black"/>
+<mask id="stroke1_675_6669" fill="white">
+<use xlink:href="#stroke0_675_6669"/>
+</mask>
+<path d="M7.94963 9.03792C7.94963 10.4963 7.48379 10.9129 6.90914 10.9129C6.33449 10.9129 5.86865 10.4963 5.86865 9.03792C5.86865 7.57959 6.22249 6.74625 6.90914 6.74625C7.68517 6.75424 7.94963 7.57959 7.94963 9.03792Z" stroke-width="2" stroke="black" mask="url(#stroke1_675_6669)"/>
+<use xlink:href="#stroke2_675_6669" fill="black"/>
+<mask id="stroke3_675_6669" fill="white">
+<use xlink:href="#stroke2_675_6669"/>
+</mask>
+<path d="M14.06 9.03792C14.06 10.4963 13.5942 10.9129 13.0196 10.9129C12.4449 10.9129 11.9791 10.4963 11.9791 9.03792C11.9791 7.57959 12.311 6.74642 13.0196 6.74625C13.7581 6.75723 14.06 7.57959 14.06 9.03792Z" stroke-width="2" stroke="black" mask="url(#stroke3_675_6669)"/>
+<g filter="url(#filter0_dd_675_6669)">
+<ellipse cx="15.835" cy="13.07" rx="1.665" ry="1.25" fill="#D5C8AE"/>
+</g>
+<g filter="url(#filter1_dd_675_6669)">
+<ellipse cx="4.06502" cy="13.07" rx="1.665" ry="1.25" fill="#D5C8AE"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_dd_675_6669" x="12.67" y="10.32" width="6.33002" height="5.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="1" operator="dilate" in="SourceAlpha" result="effect1_dropShadow_675_6669"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.25"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.835294 0 0 0 0 0.784314 0 0 0 0 0.682353 0 0 0 0.5 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_675_6669"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="0.5" operator="dilate" in="SourceAlpha" result="effect2_dropShadow_675_6669"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.25"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.835294 0 0 0 0 0.784314 0 0 0 0 0.682353 0 0 0 1 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_675_6669" result="effect2_dropShadow_675_6669"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_675_6669" result="shape"/>
+</filter>
+<filter id="filter1_dd_675_6669" x="0.900024" y="10.32" width="6.33002" height="5.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="1" operator="dilate" in="SourceAlpha" result="effect1_dropShadow_675_6669"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.25"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.835294 0 0 0 0 0.784314 0 0 0 0 0.682353 0 0 0 0.5 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_675_6669"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="0.5" operator="dilate" in="SourceAlpha" result="effect2_dropShadow_675_6669"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="0.25"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.835294 0 0 0 0 0.784314 0 0 0 0 0.682353 0 0 0 1 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_675_6669" result="effect2_dropShadow_675_6669"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect2_dropShadow_675_6669" result="shape"/>
+</filter>
+<clipPath id="clip0_675_6669">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+<path id="stroke0_675_6669" d="M7.94963 9.03792C7.94963 10.4963 7.48379 10.9129 6.90914 10.9129C6.33449 10.9129 5.86865 10.4963 5.86865 9.03792C5.86865 7.57959 6.22249 6.74625 6.90914 6.74625C7.68517 6.75424 7.94963 7.57959 7.94963 9.03792Z"/>
+<path id="stroke2_675_6669" d="M14.06 9.03792C14.06 10.4963 13.5942 10.9129 13.0196 10.9129C12.4449 10.9129 11.9791 10.4963 11.9791 9.03792C11.9791 7.57959 12.311 6.74642 13.0196 6.74625C13.7581 6.75723 14.06 7.57959 14.06 9.03792Z"/>
+</defs>
+</svg>
