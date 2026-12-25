@@ -28,6 +28,9 @@
             letter-spacing: 0.02em;
             color: var(--primary-duller);
 }
+.app main {
+        padding: 0 1.25rem;
+}
 .app .break {
         width: 0;
         height: calc(0.625rem);

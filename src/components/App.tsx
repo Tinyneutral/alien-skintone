@@ -13,11 +13,21 @@ function App() {
 		<ActivePaletteIdContext.Provider value={{ activeId, setActiveId }}>
 			<div className="app">
 				<Header />
-				<p className="break"> </p>
-				<Palettes />
-				<p className="break x2"> </p>
-				<ColorPickers />
-				<p className="break"> </p>
+				<p className="break" />
+				<main>
+					<section className="palettes-section">
+						<h2>Palettes</h2>
+						<Palettes />
+					</section>
+					<p className="break x2" />
+
+					<section className="color-pickers-section">
+						<h2>Color Pickers</h2>
+						<ColorPickers />
+					</section>
+					</section>
+				</main>
+				<p className="break x4" />
 				<DemoInfo />
 				<Footer />
 			</div>
