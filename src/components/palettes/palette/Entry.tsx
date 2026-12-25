@@ -126,8 +126,8 @@ function EditEntry({ initialColor, submitColor, cancel }: EditEntryProps) {
 					))}
 				</div>
 				<div className="actions-and-warning">
-					<button className="submit" onClick={handleSubmit}>
-						Submit
+					<button className="confirm" onClick={handleSubmit}>
+						Confirm
 					</button>
 					<button className="link-button cancel" onClick={cancel}>
 						Cancel
