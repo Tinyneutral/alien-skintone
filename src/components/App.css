@@ -29,19 +29,21 @@ header h1 {
 		letter-spacing: 0.02em;
 		color: var(--primary-duller);
 }
-section {
-	margin-bottom: 0.625rem;
-}
-section.palettes-section {
-	margin-bottom: calc(0.625rem * 2);
-}
-section:last-child {
-	margin-bottom: 0;
-}
+
 main {
 	padding: 0 1.25rem;
 	margin-bottom: calc(0.625rem * 4);
 }
+main section {
+		padding-bottom: 0.625rem;
+}
+main section.palettes-section {
+		margin-bottom: calc(0.625rem * 2);
+}
+main section:last-child {
+		margin-bottom: 0;
+}
+
 .demo-info {
 	background-color: var(--bg-dull);
 	color: var(--primary-dull);
@@ -79,6 +81,7 @@ main {
 .demo-info .row p:not(:first-child) {
 			text-indent: 1em;
 }
+
 footer {
 	display: flex;
 	justify-content: center;
