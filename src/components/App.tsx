@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Id } from "@/features/palettes/palette";
 
+import alienSvgUrl from "@/assets/svg/alien.svg";
 import { ActivePaletteIdContext } from "./ActivePaletteIdContext.tsx";
 import Palettes from "@/components/palettes/Palettes.tsx";
 import ColorPickers from "@/components/color-pickers/ColorPickers.tsx";
@@ -10,15 +11,34 @@ function App() {
 	const [activeId, setActiveId] = useState<Id>(0);
 	return (
 		<ActivePaletteIdContext.Provider value={{ activeId, setActiveId }}>
-			<div className="app">
-				<Palettes />
-				<p className="break"> </p>
-				<ColorPickers />
-				<p className="break"> </p>
-				<DemoInfo />
-				<Footer />
-			</div>
+			<Header />
+			<main>
+				<section className="palettes-section">
+					<h2>Palettes</h2>
+					<Palettes />
+				</section>
+
+				<section className="color-pickers-section">
+					<h2>Color Pickers</h2>
+					<ColorPickers />
+				</section>
+			</main>
+			<DemoInfo />
+			<Footer />
 		</ActivePaletteIdContext.Provider>
+	);
+}
+
+function Header() {
+	return (
+		<header>
+			<div className="icon">
+				<svg viewBox="0 0 20 20" aria-hidden="true">
+					<image href={alienSvgUrl} width="100%" height="100%" />
+				</svg>
+			</div>
+			<h1>Alien-skintone</h1>
+		</header>
 	);
 }
 

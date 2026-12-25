@@ -17,13 +17,10 @@ function ColorPickers() {
 		.map((color) => color.color);
 
 	return (
-		<section className="color-pickers">
-			<h2>Color Pickers</h2>
-			<div className="pair">
-				<AlienColorPicker />
-				<HumanColorPicker colors10={top10Colors} />
-			</div>
-		</section>
+		<div className="color-pickers">
+			<AlienColorPicker />
+			<HumanColorPicker colors10={top10Colors} />
+		</div>
 	);
 }
 
