@@ -31,14 +31,37 @@ header h1 {
 }
 
 main {
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-template-areas:
+		"palettes-section"
+		"color-pickers-section"
+		"filter-section";
+	column-gap: calc(0.625rem * 2);
 	padding: 0 1.25rem;
 	margin-bottom: calc(0.625rem * 4);
+}
+@media (width > calc((238rem + 216rem + 64rem) / 8)) {
+	main {
+		grid-template-columns: fit-content(238rem) fit-content(216rem) 1fr;
+		grid-template-areas:
+			"palettes-section palettes-section palettes-section"
+			"color-pickers-section filter-section -";
+	}
 }
 main section {
 		padding-bottom: 0.625rem;
 }
 main section.palettes-section {
+		grid-area: palettes-section;
+		width: 100%;
 		margin-bottom: calc(0.625rem * 2);
+}
+main section.color-pickers-section {
+		grid-area: color-pickers-section;
+}
+main section.filter-section {
+		grid-area: filter-section;
 }
 main section:last-child {
 		margin-bottom: 0;

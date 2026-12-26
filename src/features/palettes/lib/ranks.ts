@@ -1,12 +1,14 @@
-import Color from "colorjs.io";
+import Color, { type Coords } from "colorjs.io";
 import ColorSpace from "colorjs.io/spaces";
 import { type EntryId } from "./paletteIds";
 
 type Closeness = number;
 type Rank = number;
+type ZeroTint = Coords;
 type Space = ColorSpace;
 type Weight = number;
 type Filter = {
+	zeroTint: ZeroTint;
 	space: Space;
 	weights: Weight[];
 };
@@ -25,10 +27,33 @@ const initialRanks: Ranks = {
 	rawTarget: "#2caf5a",
 	target: "#949494",
 	filter: {
+		zeroTint: [0, 0, 0],
 		space: Color.spaces.oklab,
 		weights: [1, 0, 0],
 	},
 };
+
+/**
+ * A zero tint is a black color with the hue value set.
+ * If a color space isolates its hue (e.g. hsl, Oklch), this color retains its hue value.
+ * If a color space doesn't (e.g. rgb, Oklab), the hue value is lost (all values will be 0).
+ * Thus, it can be used to determine if a color space isolates its hue.
+ * @param color {cssColor}
+ * @param {Filter} filter
+ * @returns {ZeroTint}
+ */
+function zeroTintify(color: cssColor, { space }: Filter): ZeroTint {
+	const zero = space.getMinCoords();
+	const blackWithHue = new Color("lch", [0, 0, 180]).to(space);
+	if (blackWithHue.coords.every((value, i) => value === zero[i])) {
+		return zero;
+	}
+	
+	const hueFlag = blackWithHue.coords.map((value, i) => value !== zero[i]);
+	return new Color(color).to(space).coords.map(
+		(value, i) => hueFlag[i] ? value : zero[i]
+	) as ZeroTint;
+}
 
 /**
  * Applies a coord multiplier (weight) to a color.
@@ -36,12 +61,13 @@ const initialRanks: Ranks = {
  * @param {Filter} filter
  * @returns {cssColor}
  */
-function filter(color: cssColor, { space, weights }: Filter): cssColor {
-	const weightedColor = new Color(color).to(space);
+function filter(color: cssColor, { zeroTint, space, weights }: Filter): cssColor {
+	let weightedColor = new Color(color).to(space);
 	weightedColor.coords.forEach((value: number | null, index: number) => {
 		if (value === null) return;
-		const strength = weights[index] ?? 0;
-		weightedColor.coords[index] = value * strength;
+		const directedColor = weightedColor.clone();
+		directedColor.coords[index] = zeroTint[index];
+		weightedColor = directedColor.mix(weightedColor, weights[index], {space: space.id});
 	});
 	return weightedColor.display();
 }
@@ -88,4 +114,4 @@ function rank(closenesses: { [key: EntryId]: Closeness }): {
 }
 
 export type { Closeness, Rank, Ranks, Space, Weight, Filter };
-export { initialRanks, closeness, filter, rank };
+export { initialRanks, closeness, filter, rank, zeroTintify };

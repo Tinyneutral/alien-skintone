@@ -2,9 +2,9 @@ import { useState } from "react";
 import alienMaskUrl from "@/assets/alien-mask.svg";
 import "./HumanColorPicker.css";
 
-function HumanColorPicker({ colors10 }: { colors10: cssColor[] }) {
+function HumanColorPicker({ colors10 }: { colors10: { color: string; rank: number }[] }) {
 	const [selectedColorId, setSelectedColorId] = useState<number>(0);
-	const selectedColor = colors10[selectedColorId];
+	const selectedColor = colors10[selectedColorId]?.color ?? "#fff";
 	return (
 		<div className="human">
 			<div className="preview">
@@ -16,13 +16,13 @@ function HumanColorPicker({ colors10 }: { colors10: cssColor[] }) {
 				<span>Human</span>
 			</div>
 			<div className="grid">
-				{colors10.map((color, index) => (
+				{colors10.map((entry, index) => (
 					<div
 						className={`item link-button ${selectedColorId === index ? " selected" : ""}`}
 						key={index}
 						onClick={() => setSelectedColorId(index)}>
-						<span>{index + 1}</span>
-						<div className="color" style={{ backgroundColor: color }} />
+						<span>{entry.rank}</span>
+						<div className="color" style={{ backgroundColor: entry.color }} />
 					</div>
 				))}
 			</div>

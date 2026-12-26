@@ -4,6 +4,7 @@ import type { Id } from "@/features/palettes/palette";
 import alienSvgUrl from "@/assets/svg/alien.svg";
 import { ActivePaletteIdContext } from "./ActivePaletteIdContext.tsx";
 import Palettes from "@/components/palettes/Palettes.tsx";
+import Filter from "@/components/filter/Filter.tsx";
 import ColorPickers from "@/components/color-pickers/ColorPickers.tsx";
 import "./App.css";
 
@@ -21,6 +22,11 @@ function App() {
 				<section className="color-pickers-section">
 					<h2>Color Pickers</h2>
 					<ColorPickers />
+				</section>
+
+				<section className="filter-section">
+					<h2>Filter</h2>
+					<Filter />
 				</section>
 			</main>
 			<DemoInfo />

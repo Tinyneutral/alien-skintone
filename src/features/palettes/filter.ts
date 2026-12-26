@@ -9,6 +9,7 @@ import { type Id, type EntryId } from "./lib/paletteIds";
 import {
 	closeness,
 	filter,
+	zeroTintify,
 	type Closeness,
 	type Space,
 	type Weight,
@@ -25,6 +26,7 @@ const reducer = createReducer(initialPalettesState, (builder) => {
 	builder
 		.addCase(changeFilterSpace, (state, action) => {
 			state.filter.space = action.payload;
+			state.filter.zeroTint = zeroTintify(state.rawTarget, state.filter);
 			state.target = filter(state.rawTarget, state.filter);
 			recalcClosenessesAndRanks(state);
 		})
