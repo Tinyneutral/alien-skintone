@@ -140,7 +140,10 @@ h2 {
 	font-weight: 500;
 }
 
-p {
+p,
+ol,
+ul,
+li {
 	margin: 0;
 }
 

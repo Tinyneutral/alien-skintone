@@ -74,35 +74,42 @@ main section:last-child {
 	width: 100%;
 	padding: 0.2rem 0.4rem;
 	font-weight: 500;
-	display: flex;
-	flex-direction: row;
+	display: grid;
+	grid-auto-flow: column;
+	grid-template-columns: minmax(1fr, 25rem) minmax(1fr, 25rem);
+	grid-template-rows: repeat(2, fit-content(100%));
 	gap: 0.6rem;
 }
-.demo-info .jp,
 .demo-info .en {
-		width: 50%;
-		max-width: 25rem;
+		grid-column: 1 / 2;
 }
-@media (max-width: 500px) {
+.demo-info .jp {
+		grid-column: 2 / 3;
+}
+@media (max-width: 40rem) {
 	.demo-info {
-		flex-direction: column;
+		grid-template-columns: 1fr;
+		grid-template-rows: repeat(4, fit-content(100%));
 	}
-	.demo-info .jp,
-	.demo-info .en {
-			width: 100%;
+	.demo-info .en,
+	.demo-info .jp {
+			grid-column: 1 / 2;
 	}
 }
-.demo-info .jp p,
-.demo-info .en p {
+.demo-info article,
+.demo-info p {
+		margin-bottom: 0.2rem;
 		font-size: 0.72rem;
-		line-height: 1.4;
 		text-wrap: pretty;
 }
-.demo-info .jp p {
+.demo-info .en {
+		line-height: 1.4;
+}
+.demo-info .jp {
 		line-height: 1.6;
 }
-.demo-info .row p:not(:first-child) {
-			text-indent: 1em;
+.demo-info .hooked {
+		text-indent: 1em;
 }
 
 footer {

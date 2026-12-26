@@ -51,30 +51,34 @@ function Header() {
 function DemoInfo() {
 	return (
 		<div className="demo-info">
-			<div className="en">
-				<p>
-					This is a demo program. This is a part of Alien-skintone, a color
-					comparer for humanization. This program aids comparing non-human skin
-					with human skintones, by showing a closeness-in-filter (currently
-					grayscale) ranking in the skintone palette. Above is the palette
-					portion.
-					<br />
-					P.S.: The filter will be customizable in the final version.
-				</p>
-			</div>
-			<div className="jp">
-				<p>
-					本作は、擬人化用の色比較ツール「Alien-skintone」の一部のデモです。
-				</p>
-				<p>
-					このツールは非人間の肌と人間の肌パレットにフィルターをかけ、近い{""}
-					順で順位をつけます。本作は、そのうち人間の肌パレットに当たります。
-				</p>
-				<p>
-					本作のフィルターはグレースケールのみですが、完成版ではカスタマイズ{""}
-					可能にする予定です。
-				</p>
-			</div>
+			<article className="en">
+				How to use:
+				<ol>
+					<li>Load a skin tone palette, or init it.</li>
+					<li>Select your character's color.</li>
+					<li>Voila. Skin tones close-by are shown.</li>
+				</ol>
+			</article>
+			<p className="en hooked">
+				This is a simplified demo of Alien-skintone, a color comparer for 
+				humanization. This program aids comparing non-human skin with human 
+				skintones, by showing a closeness-in-filter ranking in the skintone 
+				palette.
+			</p>
+			<article className="jp">
+				使い方：
+				<ol>
+					<li>Init Palette 等から、人間の肌パレットを読み込みます。</li>
+					<li>Color Pickers の左側の四角から、擬人化したいキャラの色を{""}
+						選びます。</li>
+					<li>近い色が表示されます。</li>
+				</ol>
+			</article>
+			<p className="jp hooked">
+				本作は、擬人化用の色比較ツール「Alien-skintone」のデモです。{""}
+				このツールは非人間の肌と人間の肌パレットにフィルターをかけ、近い{""}
+				順で順位をつけます。
+			</p>
 		</div>
 	);
 }
