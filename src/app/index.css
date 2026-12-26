@@ -71,7 +71,7 @@
 	--mono: "Atkinson Hyperlegible Next", monospace;
 
 	box-sizing: border-box;
-	font: 100% var(--sans);
+	font: 125% var(--sans);
 	color-scheme: light dark;
 	color: var(--text);
 	background: var(--bg);
@@ -80,8 +80,8 @@
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 
-	@media (max-width: 1024px) {
-		font-size: 125%;
+	@media (width < 37.5rem) {
+		font-size: 100%;
 	}
 
 	position: absolute;

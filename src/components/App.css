@@ -49,6 +49,11 @@ main {
 			"color-pickers-section filter-section -";
 	}
 }
+@media (width < calc((238rem + 64rem) / 8)) {
+	main {
+		padding: 0 0;
+	}
+}
 main section {
 		padding-bottom: 0.625rem;
 }

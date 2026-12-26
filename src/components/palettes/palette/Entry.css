@@ -116,7 +116,7 @@
 			gap: 0.1rem;
 			text-decoration: none;
 	}
-	.entry.new button p,
+	.entry.new button .label,
 	.entry.new button .icon {
 				font-size: 0.8rem;
 	}
