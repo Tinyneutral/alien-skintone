@@ -14,7 +14,13 @@ function ColorPickers() {
 		.slice() // deleting this will cause mutation of paletteEntries
 		.filter((color) => color.rank <= 10)
 		.sort((a, b) => a.rank - b.rank)
-		.map((color) => color.color);
+		.slice(0, 10)
+		.map((color) => {
+			return {
+				color: color.color,
+				rank: color.rank,
+			};
+		});
 
 	return (
 		<div className="color-pickers">
