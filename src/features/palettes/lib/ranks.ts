@@ -37,11 +37,12 @@ const initialRanks: Ranks = {
  * @returns {cssColor}
  */
 function filter(color: cssColor, { space, weights }: Filter): cssColor {
-	const weightedColor = new Color(color).to(space);
+	let weightedColor = new Color(color).to(space);
 	weightedColor.coords.forEach((value: number | null, index: number) => {
 		if (value === null) return;
-		const strength = weights[index] ?? 0;
-		weightedColor.coords[index] = value * strength;
+		const directedColor = weightedColor.clone();
+		directedColor.coords[index] = 0;
+		weightedColor = directedColor.mix(weightedColor, weights[index], {space: space.id});
 	});
 	return weightedColor.display();
 }
