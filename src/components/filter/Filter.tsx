@@ -137,7 +137,7 @@ function AdvancedControls() {
 				onChange={({ target: { value: id } }) => {
 					dispatch(changeFilterSpace(Color.spaces[id]));
 				}}>
-				{Object.values(Color.spaces).map((space) => (
+				{Array.from(new Set(Object.values(Color.spaces))).map((space) => (
 					<option key={space.id} value={space.id}>
 						{space.name}
 					</option>
