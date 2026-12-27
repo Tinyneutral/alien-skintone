@@ -8,7 +8,7 @@ import {
 } from "@/features/palettes/palette";
 
 import Tabs from "@/components/tabs";
-import Palette from "./palette/index";
+import Palette from "./palette/Palette";
 import PalettePreview from "@/components/palettes/Preview.tsx";
 
 function Palettes() {
@@ -75,6 +75,7 @@ function Palettes() {
 								rows={rows}
 								groupCols={groupCols}
 							/>
+							<Palette.DevButtons />
 						</Palette.Root>
 					</Tabs.Panel>
 				);

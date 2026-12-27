@@ -1,11 +1,20 @@
 import { createAction, createReducer } from "@reduxjs/toolkit";
-import { initialPalettesState } from "./lib/palettes";
+import {
+	type UnknownAction,
+	type Reducer as ToolkitReducer,
+} from "@reduxjs/toolkit";
+import reduceReducers from "reduce-reducers";
+
 import { type Id, nextEntryIdFactory } from "./lib/paletteIds";
+import { initialPalettesState, type Palettes } from "./lib/palettes";
+import { reducer as paletteReducer } from "./palette";
+import { reducer as targetColorReducer } from "./targetColor";
+import { reducer as filterReducer } from "./filter";
 
-const addPalette = createAction("palettes/addPalette");
-const deletePalette = createAction<Id>("palettes/deletePalette");
+const addPalette = createAction("addPalette");
+const deletePalette = createAction<Id>("deletePalette");
 
-const reducer = createReducer(initialPalettesState, (builder) => {
+const palettesReducer = createReducer(initialPalettesState, (builder) => {
 	builder
 		.addCase(addPalette, (state) => {
 			const id = state._nextId();
@@ -22,4 +31,14 @@ const reducer = createReducer(initialPalettesState, (builder) => {
 		});
 });
 
-export { addPalette, deletePalette, reducer };
+type Reducer<T> = ToolkitReducer<T, UnknownAction>;
+
+const rootReducer = reduceReducers(
+	initialPalettesState,
+	palettesReducer,
+	paletteReducer,
+	targetColorReducer,
+	filterReducer
+) as Reducer<Palettes>;
+
+export { addPalette, deletePalette, rootReducer as palettesReducer };
