@@ -1,26 +1,18 @@
 import Color from "colorjs.io";
 
-/**
- * @typedef {{ r: number, g: number, b: number }} PaletteColor
- */
-
 const MIN_PIXEL_RATIO = 0.33;
 
-/**
- * @param {number} r
- * @param {number} g
- * @param {number} b
- * @returns {string}
- */
-function rgbKey(r: number, g: number, b: number) {
-	return `${r},${g},${b}`;
+type PaletteColor = {
+	r: number;
+	g: number;
+	b: number;
+};
+
+function rgbKey(color: PaletteColor): string {
+	return `${color.r},${color.g},${color.b}`;
 }
 
-/**
- * @param {string} key
- * @returns {PaletteColor}
- */
-function keyToRgb(key: string) {
+function keyToRgb(key: string): PaletteColor {
 	const [r, g, b] = key.split(",").map(Number);
 	return { r, g, b };
 }
@@ -71,7 +63,7 @@ async function countPixelColors(imageFile: File) {
 			continue;
 		}
 
-		const key = rgbKey(r[i], g[i], b[i]);
+		const key = rgbKey({ r: r[i], g: g[i], b: b[i] });
 		counts.set(key, (counts.get(key) ?? 0) + 1);
 	}
 
