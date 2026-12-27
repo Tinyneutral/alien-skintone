@@ -1,7 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 import targetColorReducer from "@/features/targetColor";
 import defaultEditSpaceReducer from "@/features/defaultEditSpace";
-import { palettesReducer } from "@/features/palettes/root";
+import { palettesReducer } from "@/features/palettes/palettes";
 
 export const store = configureStore({
 	reducer: {
