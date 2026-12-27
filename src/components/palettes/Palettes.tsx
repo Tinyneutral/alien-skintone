@@ -75,6 +75,7 @@ function Palettes() {
 								rows={rows}
 								groupCols={groupCols}
 							/>
+							<Palette.DevButtons />
 						</Palette.Root>
 					</Tabs.Panel>
 				);

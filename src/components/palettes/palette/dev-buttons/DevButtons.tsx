@@ -1,7 +1,7 @@
 import { useContext, useRef } from "react";
 import { useAppDispatch } from "@/app/hooks";
 import { addColors } from "@/features/palettes/palette";
-import { IdContext } from "./IdContext";
+import { IdContext } from "../IdContext";
 import { extractPalette } from "./extractFromPhoto";
 import "./DevButtons.css";
 
@@ -31,8 +31,10 @@ function DevButtons() {
 			<p>DEMO ONLY</p>
 			<p>
 				<label>
-					<button className="link-button" onClick={handleInit}>Init Palette</button> palette made by
-					_izz_ ({" "}
+					<button className="link-button" onClick={handleInit}>
+						Init Palette
+					</button>{" "}
+					palette made by _izz_ ({" "}
 					<a
 						href="https://pin.it/69lsNiOWB"
 						target="_blank"
@@ -44,7 +46,8 @@ function DevButtons() {
 			</p>
 			<p>
 				<label>
-					<button className="link-button"
+					<button
+						className="link-button"
 						type="button"
 						onClick={() => importImageInputRef.current?.click()}>
 						Import Palette from Image
